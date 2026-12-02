@@ -64,7 +64,7 @@ unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("2_vun0a")
 
-[node name="GameOver" type="Control" parent="."]
+[node name="GameOver" type="Control" parent="." unique_id=596010371]
 unique_name_in_owner = true
 visible = false
 layout_mode = 3
@@ -74,7 +74,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Fondo" type="ColorRect" parent="GameOver"]
+[node name="Fondo" type="ColorRect" parent="GameOver" unique_id=1368346009]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -83,40 +83,55 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.65)
 
-[node name="PanelGameOver" type="PanelContainer" parent="GameOver"]
+[node name="PanelGameOver" type="PanelContainer" parent="GameOver" unique_id=1759656294]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -110.0
-offset_right = 180.0
-offset_bottom = 110.0
+offset_left = -210.0
+offset_top = -130.0
+offset_right = 210.0
+offset_bottom = 130.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margen" type="MarginContainer" parent="GameOver/PanelGameOver"]
+[node name="Margen" type="MarginContainer" parent="GameOver/PanelGameOver" unique_id=1041824997]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="Centro" type="VBoxContainer" parent="GameOver/PanelGameOver/Margen"]
+[node name="Centro" type="VBoxContainer" parent="GameOver/PanelGameOver/Margen" unique_id=310060932]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 24
+alignment = 1
 
-[node name="Moriste" type="Label" parent="GameOver/PanelGameOver/Margen/Centro"]
+[node name="MensajeFin" type="Label" parent="GameOver/PanelGameOver/Margen/Centro" unique_id=1341515181]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
-text = "Moriste"
+text = "Perdiste"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FrutasFin" type="Label" parent="GameOver/PanelGameOver/Margen/Centro" unique_id=2058921201]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Frutas recolectadas: 0"
 horizontal_alignment = 1
 
-[node name="Reiniciar" type="Button" parent="GameOver/PanelGameOver/Margen/Centro"]
+[node name="PuntosFin" type="Label" parent="GameOver/PanelGameOver/Margen/Centro" unique_id=1940219317]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Frutas recolectadas: 0"
+horizontal_alignment = 1
+
+[node name="Reiniciar" type="Button" parent="GameOver/PanelGameOver/Margen/Centro" unique_id=242604392]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 56)
 layout_mode = 2

@@ -10,6 +10,9 @@ const CORAZON_VACIO: Texture2D = preload("res://Assets/Art/Heart/Corazon_vacio.p
 @onready var _combo: Label = %Combo
 @onready var _corazon_lleno: TextureRect = %Corazon_lleno
 @onready var _game_over: Control = %GameOver
+@onready var _mensaje_fin: Label = %MensajeFin
+@onready var _frutas_fin: Label = %FrutasFin
+@onready var _puntos_fin: Label = %PuntosFin
 @onready var _reiniciar: Button = %Reiniciar
 
 
@@ -54,7 +57,12 @@ func _actualizar_combo(combo: int) -> void:
 	_combo.text = "COMBOx %02d" % combo
 
 
-func _mostrar_game_over() -> void:
+func _mostrar_game_over(motivo: String) -> void:
+	var es_tiempo := motivo == "tiempo"
+	_mensaje_fin.text = "Se acabo el tiempo" if es_tiempo else "Perdiste"
+	_mensaje_fin.add_theme_font_size_override("font_size", 36 if es_tiempo else 56)
+	_frutas_fin.text = "Frutas recolectadas: %d" % Game.frutas_recolectadas
+	_puntos_fin.text = "Puntos obtenidos: %d" % Game.score
 	_game_over.visible = true
 	_reiniciar.grab_focus()
 

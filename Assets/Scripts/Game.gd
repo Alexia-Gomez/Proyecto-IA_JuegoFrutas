@@ -7,13 +7,16 @@ signal lives_changed(lives: int)
 signal time_changed(seconds: float)
 signal combo_changed(combo: int)
 signal vivo_changed(is_running: bool)
-signal game_over
+## motivo: "vidas" o "tiempo".
+signal game_over(motivo: String)
 
 const MAX_LIVES := 3
 const INTERVALO_TIEMPO := 0.25
 const FRUTAS_PARA_RECUPERAR_VIDA := 10
+const DURACION_PARTIDA := 120.0
 
 var score: int = 0
+var frutas_recolectadas: int = 0
 var lives: int = MAX_LIVES
 var time_played: float = 0.0
 var is_running: bool = true
@@ -27,6 +30,11 @@ func _process(delta: float) -> void:
 	if not is_running:
 		return
 	time_played += delta
+	if time_played >= DURACION_PARTIDA:
+		time_played = DURACION_PARTIDA
+		time_changed.emit(time_played)
+		end_run("tiempo")
+		return
 	_acumulado += delta
 	if _acumulado < INTERVALO_TIEMPO:
 		return
@@ -38,6 +46,7 @@ func add_score(points: int) -> void:
 	if points <= 0:
 		return
 	score += points
+	frutas_recolectadas += 1
 	combo += 1
 	score_changed.emit(score)
 	if combo >= FRUTAS_PARA_RECUPERAR_VIDA:
@@ -68,16 +77,17 @@ func _set_lives(value: int) -> void:
 	lives = nuevo
 	lives_changed.emit(lives)
 	if lives == 0:
-		end_run()
+		end_run("vidas")
 
 
-func end_run() -> void:
+func end_run(motivo: String = "vidas") -> void:
 	if not is_running:
 		return
 	is_running = false
-	print("Moriste")
+	var mensaje := "Se acabó el tiempo" if motivo == "tiempo" else "Perdiste"
+	print(mensaje)
 	vivo_changed.emit(false)
-	game_over.emit()
+	game_over.emit(motivo)
 
 
 func reset_run() -> void:
@@ -85,6 +95,7 @@ func reset_run() -> void:
 	for objeto in get_tree().get_nodes_in_group("fruits"):
 		objeto.queue_free()
 	score = 0
+	frutas_recolectadas = 0
 	lives = MAX_LIVES
 	time_played = 0.0
 	_acumulado = 0.0

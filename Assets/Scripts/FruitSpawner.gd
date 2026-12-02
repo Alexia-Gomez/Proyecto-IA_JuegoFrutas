@@ -30,12 +30,22 @@ const TEX_PEPINILLO: Texture2D = preload("res://Assets/Art/Fruit/Pepinillo.png")
 ## Nodo donde se cuelgan las frutas. Vacío = este mismo nodo.
 @export var container_path: NodePath
 
+## Dificultad: probabilidad de bomba al empezar y al terminar la partida.
+@export_range(0.0, 1.0, 0.01) var prob_bomb_inicial: float = 0.4
+@export_range(0.0, 1.0, 0.01) var prob_bomb_final: float = 0.8
+
+## Multiplicador de velocidad al final de la partida (1.0 = sin cambio).
+@export_range(1.0, 3.0, 0.05) var multiplicador_velocidad_final: float = 1.5
+
 var _timer: Timer
 var _container: Node
-var prob_bomb: float = 0.2
+var prob_bomb: float = 0.4
+var factor_velocidad: float = 1.0
 
 
 func _ready() -> void:
+	prob_bomb = prob_bomb_inicial
+	factor_velocidad = 1.0
 	_container = get_node_or_null(container_path) if container_path != NodePath() else self
 
 	_timer = get_node_or_null("Timer") as Timer
@@ -47,6 +57,15 @@ func _ready() -> void:
 	_timer.one_shot = true
 	_timer.timeout.connect(_on_timer_timeout)
 	_schedule_next()
+
+
+func _process(_delta: float) -> void:
+	if not Game.is_running:
+		return
+	# A medida que pasa el tiempo aparecen más bombas y el juego se acelera.
+	var progreso := clampf(Game.time_played / Game.DURACION_PARTIDA, 0.0, 1.0)
+	prob_bomb = lerpf(prob_bomb_inicial, prob_bomb_final, progreso)
+	factor_velocidad = lerpf(1.0, multiplicador_velocidad_final, progreso)
 
 
 func _on_timer_timeout() -> void:
@@ -62,7 +81,8 @@ func _on_timer_timeout() -> void:
 
 
 func _schedule_next() -> void:
-	_timer.start(randf_range(min_interval, max_interval))
+	# Intervalos más cortos cuanto mayor es la dificultad.
+	_timer.start(randf_range(min_interval, max_interval) / factor_velocidad)
 
 
 ## Rectángulo del mundo que está viendo la cámara actual.
@@ -95,7 +115,7 @@ func spawn_bomb() -> Node2D:
 	bomb.bomb_texture = preset.get("texture", null)
 	bomb.daño = int(preset.get("daño", 10))
 	bomb.radius = radius
-	bomb.fall_speed = float(preset.get("speed", 180.0)) * randf_range(0.9, 1.1)
+	bomb.fall_speed = float(preset.get("speed", 180.0)) * randf_range(0.9, 1.1) * factor_velocidad
 
 	# X aleatoria, nace justo arriba del borde superior visible.
 	bomb.position = Vector2(randf_range(left, right), rect.position.y - spawn_offset_y - radius)
@@ -124,7 +144,7 @@ func spawn_fruit() -> Node2D:
 	fruit.fruit_texture = preset.get("texture", null)
 	fruit.points = int(preset.get("points", 10))
 	fruit.radius = radius
-	fruit.fall_speed = float(preset.get("speed", 180.0)) * randf_range(0.9, 1.1)
+	fruit.fall_speed = float(preset.get("speed", 180.0)) * randf_range(0.9, 1.1) * factor_velocidad
 	fruit.fruta_recolectada = 1
 
 	# X aleatoria, nace justo arriba del borde superior visible.

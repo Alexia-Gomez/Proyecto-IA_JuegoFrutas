@@ -19,6 +19,13 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 Detector="*res://Assets/Scripts/PythonBridge.gd"
 Game="*res://Assets/Scripts/Game.gd"
 
+[display]
+
+window/size/window_width_override=1536
+window/size/window_height_override=864
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
